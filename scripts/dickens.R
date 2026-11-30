@@ -36,10 +36,13 @@ nrow(dickens)
 names(dickens)
 
 
+ggplot(filter(wp, year==2024), aes(spcode, predawn_wp-midday_wp)) + geom_boxplot()
+
+
 ## Summarize water potential and trait values by genus. This is the same as
 ## summarizing by species because we have no genera with more than one species
 ## here.
-by_genus <- group_by(dickens, genus, spcode)
+by_genus <- group_by(dickens, year, genus, spcode)
 genus_means <- summarize(by_genus, mean_pd=mean(predawn_wp), mean_md=mean(midday_wp),
           mean_lsize = mean(leaf_size, na.rm=TRUE), mean_LMA = mean(LMA, na.rm=TRUE))
           ## mean_ldmc = mean(ldmc, na.rm = TRUE),

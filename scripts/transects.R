@@ -6,7 +6,7 @@
 
 library(dplyr)
 library(ggplot2)
-library(stringr)
+#library(stringr)
 library(readr)
 
 ## Read transects
@@ -35,6 +35,8 @@ transects <- transects %>% mutate(site_transect_year = paste(site, transect, yea
 ## distances should all be positive.
 any(transects$dist <0)
 transects[which(transects$dist <0),]
+transects$dist <- abs(transects$dist)
+
 
 ## DWS: In 2026, several groups have start values larger than stop values. We
 ## should check those as they could be mistyped data entry errors. For now,
@@ -206,6 +208,10 @@ ggplot(trees, aes(elev, pcover)) + geom_boxplot() +
   facet_grid(year ~ .)
 
 ggsave("results/tree_cover_by_elev.pdf")
+
+ggplot(treeshrub, aes(elev, pcover)) + geom_boxplot() +
+  xlab("Elevation (m)") +
+  ylab("Proportional cover")
 
 ## We could also pull out both "tree" and "shrub/tree" together, but we
 ## need to do this BEFORE summarizing or we will end up with two values for
