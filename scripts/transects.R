@@ -381,3 +381,25 @@ ggsave("./results/LMA_by_elev.pdf")
 ggplot(lma_by_transect, aes(elev, wLA)) + geom_boxplot() + facet_grid(. ~ year) +
   xlab("Elevation (m)") +
   ylab(expression(paste("Weighted mean leaf area (", cm^2, ")")))
+
+
+
+
+### categorize species as conifer vs non conifer and rerun weighted LMA
+species <- mutate(species, conifer = family %in% c("Pinaceae", "Cupressaceae"))
+lma_cover <- left_join(lma_cover, select(species, spcode, conifer))
+
+# Now rerun but with one more group:
+lma_by_transect <- lma_cover %>% group_by(elev, site, transect, year, conifer) %>%
+  summarize(tcover = sum(cover), wLMA = sum(wLMA/tcover), wLA = sum(wLA)/tcover)
+
+
+ggplot(lma_by_transect, aes(elev, wLMA)) + geom_boxplot() + facet_grid(conifer ~ year) +
+  xlab("Elevation (m)") +
+  ylab(expression(paste("Weighted mean LMA (", kg^2 / m^2, ")")))
+ggsave("./results/LMA_by_elev_conifer.pdf")
+
+
+
+
+
