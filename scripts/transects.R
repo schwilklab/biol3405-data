@@ -311,10 +311,13 @@ ggplot(armed_cover, aes(elev, armed_cover / total_cover)) +
 ggsave("./results/armed_cover_by_elev.pdf")
 
 
-## by_defense <- cover %>% group_by(elev, transect, armed)
-## armed_cover <- summarize(by_defense, pcover = sum(cover))
-## ggplot(armed_cover, aes(elev, pcover, color=armed)) +
-##   geom_boxplot()
+
+
+by_defense <- cover %>% filter(!is.na(defense)) %>%
+  group_by(elev, transect, defense)
+defense_cover <- summarize(by_defense, pcover = sum(cover))
+ggplot(defense_cover, aes(elev, pcover, color=defense)) +
+  geom_boxplot()
 
 
 ###############################################################################
