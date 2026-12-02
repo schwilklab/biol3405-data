@@ -360,8 +360,8 @@ ggplot(gf.cover, aes(elev, pcover, color=growth_form)) + geom_boxplot() +
 
 sac_lma <- read.csv("./data/sacramentos/lma_2026.csv")
 
-# calculate lma in m^2 / kg and leaf area in cm^2
-sac_lma <- mutate(sac_lma, LMA = dry_mass/leaf_area * 0.1,
+# calculate lma in kg/ m^2 and leaf area in cm^2
+sac_lma <- mutate(sac_lma, LMA = dry_mass/leaf_area * 10,
                   LA = leaf_area/leaf_or_needle_number)
 lma_sum <- sac_lma %>% group_by(spcode) %>%
   summarize(LMA = mean(LMA), LA = mean(LA))
