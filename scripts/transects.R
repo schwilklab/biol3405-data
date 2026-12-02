@@ -169,6 +169,15 @@ cover <- left_join(cover, sites)
 total_cover <- group_by(cover, elev, transect, year) %>%
   summarize(total_cover = sum(cover))
 
+## And a plot total woody plant cover
+
+# could use geom_jitter(height=0, width=0.2)
+
+ggplot(total_cover, aes(elev, total_cover)) + geom_boxplot() + facet_grid(. ~ year) +
+  xlab("Elevation (m)") +
+  ylab("Proportional cover of woody plants")
+ggsave("./results/total_woody_cover_by_year_elev.pdf")
+
 ###############################################################################
 ## Some quick and dirty example analyses and figures
 ###############################################################################
