@@ -181,7 +181,6 @@ richness_plot
 # by year:
 richness_plot + facet_grid(year ~ .)
 
-
 mrich_by_site <- group_by(richness, elev, year) %>% summarize(mS = mean(S))
 mrich_by_site
 
@@ -189,7 +188,6 @@ mrich_by_site
 rich_by_site <-  filter(cover, cover > 0) %>% group_by(elev, year) %>%
   summarize(S = length(unique(spcode)))
 rich_by_site
-
 
 
 ## Summarize proportional cover by transect and by growth form
@@ -209,9 +207,11 @@ ggplot(trees, aes(elev, pcover)) + geom_boxplot() +
 
 ggsave("results/tree_cover_by_elev.pdf")
 
-ggplot(treeshrub, aes(elev, pcover)) + geom_boxplot() +
-  xlab("Elevation (m)") +
-  ylab("Proportional cover")
+
+
+## ggplot(treeshrub, aes(elev, pcover)) + geom_boxplot() +
+##   xlab("Elevation (m)") +
+##   ylab("Proportional cover")
 
 ## We could also pull out both "tree" and "shrub/tree" together, but we
 ## need to do this BEFORE summarizing or we will end up with two values for
